@@ -7,6 +7,17 @@
         Create Course
     </a>
 
+    {{-- Course Search --}}
+    <div class="form-group">
+        <label for="course-search">Search Courses</label>
+
+        <input
+            type="search"
+            id="course-search"
+            placeholder="Search by course name..."
+        >
+    </div>
+
     <table>
 
         <thead>
@@ -21,12 +32,11 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="course-results">
 
             @forelse($courses as $course)
 
                 <tr>
-
                     <td>{{ $course->id }}</td>
                     <td>{{ $course->name }}</td>
                     <td>{{ $course->duration }} weeks</td>
@@ -35,7 +45,6 @@
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
 
                     <td>
-
                         <a href="{{ route('courses.show', $course) }}">
                             View
                         </a>
@@ -47,9 +56,7 @@
                         <x-delete-form
                             :action="route('courses.destroy', $course)"
                         />
-
                     </td>
-
                 </tr>
 
             @empty

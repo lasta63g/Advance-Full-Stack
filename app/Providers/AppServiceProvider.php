@@ -17,6 +17,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('manage-course', function ($user, Course $course) {
             return $user->role === 'admin' || $user->id === $course->user_id;
-        });
+        });     
     }
 }
